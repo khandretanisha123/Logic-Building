@@ -1,20 +1,20 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int Maximum(int Arr[] , int iLength)
+int Minimum(int Arr[] , int iLength)
 {
     int Cnt = 0 ;
 
-    int iCnt = 0 ,iMax = 0 ;
+    int iCnt = 0 ,iMin = 0  ;   //iSsue
 
     for(iCnt = 0 ; iCnt < iLength ; iCnt++)
     {
-        if(Arr[iCnt] > iMax)
+        if(Arr[iCnt] < iMin)
         {
-            iMax = Arr[iCnt];
+            iMin = Arr[iCnt];
         }
     }
-    return iMax;
+    return iMin;
 }
  
 int main()
