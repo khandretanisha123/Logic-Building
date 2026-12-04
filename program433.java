@@ -4,25 +4,14 @@ class program433
 {
     public static void main(String A[])
     {
-        Queue <Integer> qobj = new LinkedList <Integer>();
+        HashSet <Integer> hobj = new HashSet <Integer> ();
 
-        qobj.add(11);
-        qobj.add(21);
-        qobj.add(51);
+        hobj.add(11);
+        hobj.add(21);
+        hobj.add(51);
+        hobj.add(101);
         
-        System.out.println(qobj);   // 11 21 51
-
-        System.out.println(qobj.remove());  // 11
-        
-        System.out.println(qobj);   // 21 51
-
-        System.out.println(qobj.size());    // 2
-        System.out.println(qobj.isEmpty()); // false
-
-        System.out.println(qobj.peek());    // 21
-        System.out.println(qobj);           // 21 51
-
-        qobj.clear();
+        System.out.println(hobj);
         
     }
 }
