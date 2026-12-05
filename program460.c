@@ -6,7 +6,6 @@
 void Display()
 {
     static int iCnt  = 1 ;           /*issue resolved due to static Storage class variable*/
-
     if(iCnt <= 3)
     {
         printf("Jay Ganesh..\n");
@@ -17,6 +16,8 @@ void Display()
 int main()
 {
     Display();
+
+    printf("End of Main");
 
     return EXIT_SUCCESS;
 }

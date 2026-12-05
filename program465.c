@@ -1,0 +1,26 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+void Display(int iNo)
+{
+    static int iCnt  = 1;
+
+    if(iCnt <= iNo)
+    {
+        printf("*\n");
+        iCnt++ ;
+        Display(iNo);
+    }
+}
+
+int main()
+{
+    
+    int iValue = 0 ;
+    printf("Enter Frequency : \n");
+    scanf("%d",&iValue);
+    Display(iValue);
+    printf("End of Main");
+
+    return EXIT_SUCCESS;
+}

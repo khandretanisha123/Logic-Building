@@ -1,0 +1,34 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+/*
+    Input : 4!
+    Outpout : 24 (1*2*3*4)
+*/
+int Factorial(int iNo)
+{
+    static int iCnt  = 1;
+    static int iSum = 1 ;
+
+
+    if(iCnt <= iNo)
+    {
+        iSum = iSum * iCnt;
+        iCnt++ ;
+        Factorial(iNo);
+    }
+
+    return iSum;
+}
+int main()
+{
+    int iValue = 0 , iRet = 0 ;
+    printf("Enter Frequency : \n");
+    scanf("%d",&iValue);
+
+    iRet = Factorial(iValue);
+
+    printf("Factorial is : %d\n",iRet);
+
+    return EXIT_SUCCESS;
+}
