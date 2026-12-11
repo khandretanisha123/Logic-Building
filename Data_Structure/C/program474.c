@@ -16,10 +16,7 @@ int main()
     struct node obj3 ;
 
     struct node *head = NULL ;          //Pointer to structure   8 byets
-
-
-
-
+    
     obj1.data = 11 ;
     obj2.data = 21 ;
     obj3.data = 51 ;
