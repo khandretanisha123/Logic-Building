@@ -11,12 +11,44 @@ typedef struct  node
 
 void InsertFirst(PPNODE first , int iNo)
 {
-    //logic
+    PNODE newn = NULL ;
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn -> data = iNo ;
+    newn -> next = NULL ;
+    newn -> prev = NULL ;           //$
+
+    if(*first == NULL)              //LL is empty
+    {
+        *first = newn ;
+    }
+    else                            //LL atleast one node
+    {
+        newn -> next = *first ;
+        (*first) -> prev = newn ;       //$
+        *first = newn ;
+
+    }
 }
 
 void InsertLast(PPNODE first , int iNo)
 {
-    //logic
+    PNODE newn = NULL ;
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn -> data = iNo ;
+    newn -> next = NULL ;
+    newn -> prev = NULL ;           //$
+
+    if(*first == NULL)              //LL is empty
+    {
+        *first = newn ;
+    }
+    else
+    {
+
+
+    }
 }
 
 void DeleteFirst(PPNODE first)
@@ -31,10 +63,10 @@ void DeleteLast(PPNODE first)
 
 void Display(PNODE first)
 {
-    //logic
+    
 }
 
-int Count (PPNODE first)
+int Count (PNODE first)
 {
     //logic
     return 0 ;
@@ -54,6 +86,17 @@ int main()
 {
 
     PNODE head = NULL ;
+    int iRet = 0 ;
+
+    InsertFirst(&head , 51);
+    InsertFirst(&head , 21);
+    InsertFirst(&head , 11);
+
+    Display(head);
+
+    iRet = Count(head);
+    printf("Number of nodes are : %d\n",iRet);
+
 
 
 
