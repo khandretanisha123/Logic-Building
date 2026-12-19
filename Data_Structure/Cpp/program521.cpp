@@ -86,12 +86,12 @@ class SinglyLL
 
         void DeleteFirst()
         {
-            //logic
+            
         }
 
         void DeleteLast()
         {
-            //logic
+            
         }
 
         void DeleteAtPos(int iPos)
@@ -142,6 +142,7 @@ int main()
 
     iRet = obj.Count();
     cout << "Number of Nodes are :"<<iRet<<endl ;
+
 
 
     return EXIT_SUCCESS ;

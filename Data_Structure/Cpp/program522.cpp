@@ -86,7 +86,27 @@ class SinglyLL
 
         void DeleteFirst()
         {
-            //logic
+            PNODE temp = NULL ;
+
+            if(first == NULL)                   //LL is empty
+            {
+                return ;
+            }
+            else if (first -> next == NULL)         //LL contains One node
+            {
+                delete first ;
+                first = NULL ;
+
+            }
+            else                                       //LL contains More than one node
+            {
+                temp = first ;
+
+                first = first -> next ;
+                delete temp ;
+               
+            }
+            iCount-- ;
         }
 
         void DeleteLast()
@@ -142,6 +162,14 @@ int main()
 
     iRet = obj.Count();
     cout << "Number of Nodes are :"<<iRet<<endl ;
+
+    obj.DeleteFirst();
+    
+    obj.Display();
+
+    iRet = obj.Count();
+    cout << "Number of Nodes are :"<<iRet<<endl ;
+
 
 
     return EXIT_SUCCESS ;
