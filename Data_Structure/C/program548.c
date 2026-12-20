@@ -61,16 +61,11 @@ void InsertLast(PPNODE first , PPNODE last , int iNo)
     (*first) -> prev = *last ;
 }
 
-void InsertAtPos(PPNODE first , PPNODE last , int iNo , int iPos)
-{}
 
 void DeletFirst(PPNODE first , PPNODE last)
 {}
 
 void DeletLast(PPNODE first , PPNODE last)
-{}
-
-void DeletAtPos(PPNODE first , PPNODE last , int iPos)
 {}
 
 void Display(PNODE first , PNODE last)
@@ -106,6 +101,55 @@ int Count(PNODE first , PNODE last)
     return iCount ;
 }
 
+void InsertAtPos(PPNODE first , PPNODE last , int iNo , int iPos)
+{
+    PNODE newn = NULL ;
+    PNODE temp = NULL ;
+    int i=0 , iSize = 0 ;
+
+    iSize = Count(*first , *last);
+    
+    if((iPos < 1) || ( iPos >iSize +1))
+    {
+        printf("Invalide Position");
+        return ;
+    }
+
+    if(iPos == 1)
+    {
+        InsertFirst(first , last , iNo);
+    }
+    else if (iPos == iSize+1)
+    {
+        InsertLast(first , last , iNo);
+    }
+    else
+    {
+        newn = (PNODE)malloc(sizeof(NODE));
+
+        newn -> data = iNo;
+        newn -> next = NULL ;
+        newn -> prev = NULL ;
+
+        temp = *first;
+        for(i = 1 ; i < iPos -1 ; i++)
+        {
+            temp = temp -> next ;
+        }
+
+        newn -> next = temp -> next ;        // join Right side
+        temp -> next -> prev = newn ;
+
+        temp -> next = newn ;               //join left side
+        newn -> prev = temp ;
+    }
+
+    
+}
+
+void DeletAtPos(PPNODE first , PPNODE last , int iPos)
+{}
+
 
 int main()
 {
@@ -128,6 +172,13 @@ int main()
     Display(head , tail);
     iRet = Count(head , tail);
     printf("Number of Nodes are : %d\n",iRet);
+
+    InsertAtPos(&head ,&tail , 105 ,5);
+
+    Display(head , tail);
+    iRet = Count(head , tail);
+    printf("Number of Nodes are : %d\n",iRet);
+
 
 
     return EXIT_SUCCESS ;
