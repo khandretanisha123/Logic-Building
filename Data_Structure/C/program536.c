@@ -58,10 +58,40 @@ void InsertLast(PPNODE first , PPNODE last , int iNo)
 }
 
 void DeleteFirst(PPNODE first , PPNODE last )
-{}
+{
+    if((*first == NULL) && (*last == NULL))             //LL is empty
+    {
+        return ;
+    }
+    else if(*first == *last)                        //LL contains  one node
+    {
+        free(*first);
+        *first = NULL;
+        *last = NULL ;
+    }
+    else
+    {
+        
+    }
+}
 
 void DeleteLast(PPNODE first , PPNODE last )
-{}
+{
+    if((*first == NULL) && (*last == NULL))             //LL is empty
+    {
+        return ;
+    }
+    else if(*first == *last)                        //LL contains  one node
+    {
+        free(*first);
+        *first = NULL;
+        *last = NULL ;
+    }
+    else
+    {
+        
+    }
+}
 
 void Display(PNODE first , PNODE last)
 {
