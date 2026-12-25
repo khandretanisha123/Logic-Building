@@ -20,7 +20,6 @@ void push( struct node **frist ,int iNo)                  //InsertFirst
     newn -> next = *frist ;
     *frist = newn ;
 
-    
 }
 
 int pop(struct node **frist )                       //Deletefirst
