@@ -68,7 +68,7 @@ void Display(struct node *frist )
         frist = frist -> next ;
     }
     
-    printf("\n");
+    printf("progr\n");
 }
 
 int Count(struct node *frist )

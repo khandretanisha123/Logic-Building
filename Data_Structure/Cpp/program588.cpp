@@ -25,7 +25,7 @@ class Stack
 };
 
 template<class T >
-Stack :: Stack()                //Constructor
+Stack <T> :: Stack()                //Constructor
 {
     cout<<"Stack object gets Created Succesfully\n";
     first = NULL ;
@@ -34,7 +34,7 @@ Stack :: Stack()                //Constructor
 
 //InsertFrist
 template<class T >
-void Stack :: Push(T No)
+void Stack <T> :: Push(T No)
 {
     struct node *newn = NULL ;
 
@@ -51,7 +51,7 @@ void Stack :: Push(T No)
 
 //DeleteFirst
 template<class T >
-T Stack :: Pop()
+T Stack <T>  :: Pop()
 {
     struct node *temp = NULL ;
     T Ret = 0 ;
@@ -73,7 +73,7 @@ T Stack :: Pop()
 }
 
 template<class T >
-void Stack :: Display()
+void Stack <T> :: Display()
 {
     struct node *temp = NULL ;
     temp = first ;
@@ -87,33 +87,33 @@ void Stack :: Display()
 }
 
 template<class T >
-int Stack :: Count()
+int Stack <T> :: Count()
 {
     return iCount ;
 }
 
 int main()
 {
-    Stack obj ;
-    int iRet = 0 ;
+    // Stack obj ;
+    // int iRet = 0 ;
     
-    obj.Push(11);
-    obj.Push(21);
-    obj.Push(51);
-    obj.Push(101);
-    obj.Push(111);
-    obj.Push(121);
+    // obj.Push(11);
+    // obj.Push(21);
+    // obj.Push(51);
+    // obj.Push(101);
+    // obj.Push(111);
+    // obj.Push(121);
 
-    obj.Display();
-    iRet = obj.Count();
-    cout<<"Number of element : "<<iRet<<"\n";
+    // obj.Display();
+    // iRet = obj.Count();
+    // cout<<"Number of element : "<<iRet<<"\n";
 
-    iRet = obj.Pop();
-    cout<<"Removed element : "<<iRet<<"\n";
+    // iRet = obj.Pop();
+    // cout<<"Removed element : "<<iRet<<"\n";
     
-    obj.Display();
-    iRet = obj.Count();
-    cout<<"Number of element : "<<iRet<<"\n";
+    // obj.Display();
+    // iRet = obj.Count();
+    // cout<<"Number of element : "<<iRet<<"\n";
 
 
     return EXIT_SUCCESS ;
