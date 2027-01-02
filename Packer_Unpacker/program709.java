@@ -1,0 +1,77 @@
+//Unpacking  
+import  java.io.*;
+import  java.util.*;
+
+class program709
+{
+    public static void main(String A[])  throws Exception
+    {  
+        //references
+        String Tokens[] = null ;
+        Scanner scanner = new Scanner(System.in);
+        byte Header[] = new byte[100];
+        String strHeader = "";
+        String PackFileName = "";
+        FileInputStream fiobj = null;
+        FileOutputStream foobj = null;
+        File Packobj = null ;
+        File NewFile = null ;
+        int iRet = 0;
+        int iCnt = 0 ;
+        int iCountFiles = 0;
+        byte Buffer[] = null ;
+        byte Key = 0X11 ;  
+
+
+        scanner = new Scanner(System.in);
+
+        System.out.println("---------------------------------------------");
+        System.out.println("--------MArvellous PAcker - Unpacker---------");
+        System.out.println("---------------------------------------------");
+
+        System.out.println("Enter the Name of pack File: ");
+        PackFileName = scanner.nextLine();
+
+        Packobj = new File(PackFileName);
+
+        if(Packobj.exists() && Packobj.isFile())
+        {
+            //open the Packed complete file for reading 
+            fiobj = new FileInputStream(Packobj);
+
+            while((iRet = fiobj.read(Header, 0 , 100)) != -1 )
+            {
+                strHeader = new String(Header);
+                
+                strHeader = strHeader.trim();
+                strHeader = strHeader.replaceAll("\\s+"," ");
+                Tokens = strHeader.split(" ");
+            
+                NewFile = new File(Tokens[0]);
+                NewFile.createNewFile();
+                
+                foobj = new FileOutputStream(NewFile);
+                
+                //create empty buffer of required size  
+                Buffer = new byte[Integer.parseInt(Tokens[1])];
+
+                //Read the desired data from packed file 
+                iRet = fiobj.read(Buffer, 0 , Integer.parseInt(Tokens[1]));
+
+                //write the data into newly created file 
+                foobj.write(Buffer , 0 ,iRet);
+
+                foobj.close();
+
+            }//End of While 
+
+        }//End of if
+
+        else
+        {
+            System.out.println("There is no packed file");
+        }
+
+    }//End of main
+
+}//End of class
